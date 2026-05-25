@@ -2,7 +2,6 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\DosenController;
-use App\Http\Controllers\PegawaiController;
 use App\Http\Controllers\PegawaiDBController;
 
 Route::get('/', function () {
@@ -15,6 +14,14 @@ Route::get('halo', function () {
 
 Route::get('blog', function () {
 	return view('blog');
+});
+
+Route::get('blog/tentang', function () {
+    return view('tentang');
+});
+
+Route::get('blog/kontak', function () {
+    return view('kontak');
 });
 
 Route::get('pert5', function () {
@@ -44,9 +51,14 @@ Route::get('tugaspert5', function () {
 Route::get('dosen', [DosenController::class, 'index']);
 Route::get('biodata', [DosenController::class, 'biodata']);
 
-Route::get('pegawainama/{nama}', [PegawaiController::class, 'index']);
-Route::get('/formulir', [PegawaiController::class, 'formulir']);
-Route::post('/formulir/proses', [PegawaiController::class, 'proses']);
+Route::get('pegawainama/{nama}', [PegawaiDBController::class, 'index']);
+Route::get('/formulir', [PegawaiDBController::class, 'formulir']);
+Route::post('/formulir/proses', [PegawaiDBController::class, 'proses']);
 
 //crud table pegawai
 Route::get('/pegawai', [PegawaiDBController::class, 'index']);
+Route::get('/pegawaitambah', [PegawaiDBController::class, 'tambah']);
+Route::post('/pegawaistore', [PegawaiDBController::class, 'store']);
+Route::get('/pegawaiedit/{id}', [PegawaiDBController::class, 'edit']);
+Route::post('/pegawaiupdate', [PegawaiDBController::class, 'update']);
+Route::get('/pegawaihapus/{id}', [PegawaiDBController::class, 'hapus']);
