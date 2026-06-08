@@ -3,7 +3,10 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\DosenController;
 use App\Http\Controllers\PegawaiController;
+use App\Http\Controllers\BlogController;
 use App\Http\Controllers\PegawaiDBController;
+use App\Http\Controllers\KeranjangBelanjaController;
+
 
 Route::get('/', function () {
     return view('welcome');
@@ -41,12 +44,23 @@ Route::get('tugaspert5', function () {
 	return view('tugaspertemuan5');
 });
 
-Route::get('dosen', [DosenController::class, 'index']);
-Route::get('biodata', [DosenController::class, 'biodata']);
-
-Route::get('pegawainama/{nama}', [PegawaiController::class, 'index']);
-Route::get('/formulir', [PegawaiController::class, 'formulir']);
-Route::post('/formulir/proses', [PegawaiController::class, 'proses']);
-
-//crud table pegawai
+//crud tabel pegawai
 Route::get('/pegawai', [PegawaiDBController::class, 'index']);
+
+Route::get('/pegawaitambah', [PegawaiDBController::class, 'tambah']);
+
+Route::post('/pegawaistore', [PegawaiDBController::class, 'store']);
+
+Route::get('/pegawaiedit/{id}', [PegawaiDBController::class, 'edit']);
+
+Route::post('/pegawaiupdate', [PegawaiDBController::class, 'update']);
+
+Route::get('/pegawaihapus/{id}', [PegawaiDBController::class, 'hapus']);
+
+Route::get('/pegawaicari', [PegawaiDBController::class, 'cari']);
+
+//crud keranjang belanja
+Route::get('/keranjangbelanja', [KeranjangBelanjaController::class, 'index']);
+Route::get('/keranjangbelanja/beli', [KeranjangBelanjaController::class, 'beli']);
+Route::post('/keranjangbelanja/store', [KeranjangBelanjaController::class, 'store']);
+Route::get('/keranjangbelanja/batal/{id}', [KeranjangBelanjaController::class, 'batal']);
