@@ -6,6 +6,8 @@ use App\Http\Controllers\PegawaiController;
 use App\Http\Controllers\BlogController;
 use App\Http\Controllers\PegawaiDBController;
 use App\Http\Controllers\keranjangController;
+use App\Http\Controllers\TehController;
+use App\Http\Controllers\NilaiKuliahController;
 
 
 
@@ -76,8 +78,20 @@ Route::get('/pegawaicari', [PegawaiDBController::class, 'cari']);
 
 //crud tabel keranjangbelanja
 Route::get('/keranjangbelanja', [keranjangController::class, 'index_keranjang']);
-Route::get('/keranjangbeli/{id}', [keranjangController::class, 'beli']);
+Route::get('/keranjangbeli', [keranjangController::class, 'beli']);
 Route::post('/keranjangstore', [keranjangController::class, 'storeKeranjang']);
 Route::get('/keranjangbatal/{id}', [keranjangController::class, 'batal']);
 
+//crud tabel teh
+Route::get('/teh', [TehController::class, 'index']);
+Route::get('/tehtambah', [TehController::class, 'tambah']);
+Route::post('/tehstore', [TehController::class, 'store']);
+Route::get('/tehedit/{id}', [TehController::class, 'edit']);
+Route::post('/tehupdate', [TehController::class, 'update']);
+Route::get('/tehhapus/{id}', [TehController::class, 'hapus']);
+Route::get('/tehcari', [TehController::class, 'cari']);
 
+//crud tabel nilaikuliah
+Route::get('/nilaikuliah', [NilaiKuliahController::class, 'index']);
+Route::get('/nilaikuliahtambah', [NilaiKuliahController::class, 'tambah']);
+Route::post('/nilaikuliahstore', [NilaiKuliahController::class, 'store']);

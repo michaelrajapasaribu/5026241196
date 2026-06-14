@@ -10,32 +10,35 @@ class keranjangController extends Controller
 {
     public function index_keranjang()
     {
-    	// mengambil data dari table pegawai
-    	//$pegawai = DB::table('pegawai')->get(); --> JIKA TIDAK PAKAI PAGINATE
-        $keranjang = DB::table('keranjangbelanja')->get();
+    	// mengambil data dari table keranjangbelanja dengan join ke barang
+        $keranjang = DB::table('keranjangbelanja')
+            ->join('barang', 'keranjangbelanja.KodeBarang', '=', 'barang.ID')
+            ->select('keranjangbelanja.*', 'barang.NamaBarang')
+            ->get();
 
-    	// mengirim data pegawai ke view index
+    	// mengirim data keranjang ke view index_keranjang
     	return view('index_keranjang', ['keranjang' => $keranjang]);
 
     }
 
-    // method untuk menampilkan view form tambah pegawai
+    // method untuk menampilkan view form tambah barang
 	public function beli()
 	{
-
-		// memanggil view tambah
-		return view('keranjangbeli');
+		// mengambil data barang
+		$barang = DB::table('barang')->get();
+		// memanggil view form
+		return view('form_keranjang', ['barang' => $barang]);
 
 	}
 
-	// method untuk insert data ke table pegawai
+	// method untuk insert data ke table keranjangbelanja
 	public function storeKeranjang(Request $request)
 	{
-		// insert data ke table pegawai
+		// insert data ke table keranjangbelanja
 		DB::table('keranjangbelanja')->insert([
-			'KodeBarang' => $request->kode,
-			'Jumlah' => $request->jumlah,
-			'Harga' => $request->harga,
+			'KodeBarang' => $request->KodeBarang,
+			'Jumlah' => $request->Jumlah,
+			'Harga' => $request->Harga,
 		]);
 		// alihkan halaman ke halaman keranjang
 		return redirect('/keranjangbelanja');
