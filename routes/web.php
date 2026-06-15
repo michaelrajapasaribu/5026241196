@@ -8,6 +8,7 @@ use App\Http\Controllers\PegawaiDBController;
 use App\Http\Controllers\keranjangController;
 use App\Http\Controllers\TehController;
 use App\Http\Controllers\NilaiKuliahController;
+use App\Http\Controllers\PenggajianController;
 
 
 
@@ -95,3 +96,8 @@ Route::get('/tehcari', [TehController::class, 'cari']);
 Route::get('/nilaikuliah', [NilaiKuliahController::class, 'index']);
 Route::get('/nilaikuliahtambah', [NilaiKuliahController::class, 'tambah']);
 Route::post('/nilaikuliahstore', [NilaiKuliahController::class, 'store']);
+
+//crud tabel penggajian (EAS)
+Route::get('/eas', [PenggajianController::class, 'index']);
+Route::get('/eastambah', [PenggajianController::class, 'tambah']);
+Route::post('/easstore', [PenggajianController::class, 'store']);

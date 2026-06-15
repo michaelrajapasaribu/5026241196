@@ -54,7 +54,7 @@
                     <li><a href="/teh">Teh</a></li>
                     <li><a href="/keranjangbelanja">Keranjang Belanja</a></li>
                     <li><a href="/nilaikuliah">Nilai Kuliah</a></li>
-                    <li><a href="">EAS</a></li>
+                    <li><a href="/eas">EAS</a></li>
 
                 </ul>
                 <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
